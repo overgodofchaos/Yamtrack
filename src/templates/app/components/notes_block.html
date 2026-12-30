@@ -53,16 +53,14 @@ Sits at the top of the right column, level with the sidebar headings
             hx-swap="none"
             class="bg-[#2a2f35] p-5 rounded-lg border border-white/5">
         {% csrf_token %}
-        <label class="block text-sm font-medium mb-2 text-gray-300"
-               for="notes-editor-{{ current_instance.id }}">{% trans "Notes" %}</label>
+        <p class="text-xs text-gray-400 mb-2">{% trans "Markdown is supported: headings, lists, links, code blocks and tables render as HTML." %}</p>
         <textarea id="notes-editor-{{ current_instance.id }}"
                   name="notes"
-                  rows="10"
+                  rows="12"
                   x-init="$nextTick(() => $el.focus())"
                   class="w-full p-3 bg-[#39404b] rounded-md text-sm text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#4a9eff]"
                   placeholder="{% trans 'Add any notes or comments... (Markdown supported)' %}">{{ current_instance.notes }}</textarea>
-        <p class="text-xs text-gray-400 mt-2">{% trans "Markdown is supported: headings, lists, links, code blocks and tables render as HTML." %}</p>
-        <div class="flex justify-end gap-3 mt-4">
+        <div class="flex justify-end gap-3 mt-2">
           <button type="button"
                   @click="editing = false"
                   class="px-4 py-2 rounded-md text-sm text-gray-300 hover:bg-gray-700 transition-colors cursor-pointer">{% trans "Cancel" %}</button>
@@ -84,16 +82,14 @@ Sits at the top of the right column, level with the sidebar headings
             hx-swap="none"
             class="bg-[#2a2f35] p-5 rounded-lg border border-white/5 mt-4">
         {% csrf_token %}
-        <label class="block text-sm font-medium mb-2 text-gray-300"
-               for="notes-editor-{{ current_instance.id }}">{% trans "Notes" %}</label>
+        <p class="text-xs text-gray-400 mb-2">{% trans "Markdown is supported: headings, lists, links, code blocks and tables render as HTML." %}</p>
         <textarea id="notes-editor-{{ current_instance.id }}"
                   name="notes"
-                  rows="10"
+                  rows="12"
                   x-init="$nextTick(() => $el.focus())"
                   class="w-full p-3 bg-[#39404b] rounded-md text-sm text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#4a9eff]"
                   placeholder="{% trans 'Add any notes or comments... (Markdown supported)' %}"></textarea>
-        <p class="text-xs text-gray-400 mt-2">{% trans "Markdown is supported: headings, lists, links, code blocks and tables render as HTML." %}</p>
-        <div class="flex justify-end gap-3 mt-4">
+        <div class="flex justify-end gap-3 mt-2">
           <button type="button"
                   @click="editing = false"
                   class="px-4 py-2 rounded-md text-sm text-gray-300 hover:bg-gray-700 transition-colors cursor-pointer">{% trans "Cancel" %}</button>
