@@ -279,7 +279,12 @@ class MediaForm(forms.ModelForm):
             if settings.TRACK_TIME
             else forms.DateInput(attrs={"type": "date"}),
             "notes": forms.Textarea(
-                attrs={"placeholder": _("Add any notes or comments..."), "rows": "5"},
+                attrs={
+                    "placeholder": _(
+                        "Add any notes or comments... (Markdown supported)"
+                    ),
+                    "rows": "5",
+                },
             ),
         }
 
@@ -435,6 +440,14 @@ class EpisodeForm(forms.ModelForm):
         fields = ("end_date", "notes")
         widgets = {
             "end_date": forms.DateInput(attrs={"type": "date"}),
+            "notes": forms.Textarea(
+                attrs={
+                    "placeholder": _(
+                        "Add any notes or comments... (Markdown supported)"
+                    ),
+                    "rows": "3",
+                },
+            ),
         }
 
     def __init__(self, *args, **kwargs):

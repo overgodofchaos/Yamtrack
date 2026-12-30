@@ -51,6 +51,11 @@ urlpatterns = [
         name="progress_edit",
     ),
     path("media_save", views.media_save, name="media_save"),
+    path(
+        "update-notes/<media_type:media_type>/<int:instance_id>",
+        views.update_notes,
+        name="update_notes",
+    ),
     path("media_delete", views.media_delete, name="media_delete"),
     path(
         "user_messages/mark_shown",

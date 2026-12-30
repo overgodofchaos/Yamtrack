@@ -40,6 +40,70 @@
   @apply grid grid-cols-2 xs:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4;
 }
 
+/* Markdown notes (rendered server-side via the markdown_notes filter) */
+.markdown-notes > * {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+.markdown-notes > *:first-child {
+  margin-top: 0;
+}
+.markdown-notes p {
+  line-height: 1.5;
+}
+.markdown-notes ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.markdown-notes ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.markdown-notes blockquote {
+  border-left: 3px solid rgba(255, 255, 255, 0.15);
+  padding-left: 0.75rem;
+  color: #9ca3af;
+}
+.markdown-notes pre {
+  background: #1a1d20;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  overflow-x: auto;
+}
+.markdown-notes code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+.markdown-notes pre code {
+  background: transparent;
+  padding: 0;
+}
+.markdown-notes :not(pre) > code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.1em 0.3em;
+  border-radius: 0.25rem;
+}
+.markdown-notes a {
+  color: #818cf8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.markdown-notes table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.markdown-notes th,
+.markdown-notes td {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+}
+.markdown-notes img {
+  max-width: 100%;
+  border-radius: 0.375rem;
+}
+
 /* https://tailwindcss.com/docs/upgrade-guide#hover-styles-on-mobile */
 @custom-variant hover-tap (&:hover);
 @custom-variant parent-hover-tap (.hover-tap:hover &);

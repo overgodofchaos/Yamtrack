@@ -54,8 +54,7 @@
                       {% trans "No date provided" %}
                     {% endif %}
                   </div>
-                  {% if entry.notes %}<p class="mt-1 text-xs text-gray-300 italic break-words line-clamp-3"
-   title="{{ entry.notes }}">"{{ entry.notes|linebreaksbr }}"</p>{% endif %}
+                  {% if entry.notes %}<div class="markdown-notes mt-1 text-xs text-gray-300 break-words line-clamp-3">{{ entry.notes|markdown_notes }}</div>{% endif %}
                 </div>
                 <form class="shrink-0"
                       hx-post="{% url 'media_delete' %}?next={{ request.path }}"
@@ -119,7 +118,7 @@
                     id="episode-notes-{{ episode.episode_number }}"
                     rows="3"
                     name="notes"
-                    placeholder="{% trans 'Add any notes or comments...' %}"></textarea>
+                    placeholder="{% trans 'Add any notes or comments... (Markdown supported)' %}"></textarea>
         </div>
 
         {# Submit Area #}

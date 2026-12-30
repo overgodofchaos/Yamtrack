@@ -1,0 +1,91 @@
+{% load app_tags %}
+{% load i18n %}
+
+{% comment %}
+Notes block for the media details hero.
+
+- Shown only when the user has tracked this media (current_instance set).
+- Empty notes: a single "Add notes" button.
+- Filled notes: a large markdown-rendered preview in view mode by default,
+  with an edit button that switches to a textarea editor in place.
+- Editing posts only the notes field to update_notes, then reloads the page
+  via HX-Redirect, so the preview always reflects the saved Markdown.
+{% endcomment %}
+
+{% if current_instance %}
+  <section class="mt-8" x-data="{ editing: false }">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-semibold">{% trans "Your notes" %}</h2>
+      {% if current_instance.notes %}
+        <button type="button"
+                x-show="!editing"
+                @click="editing = true"
+                class="flex items-center gap-x-1.5 px-3 py-1.5 text-sm font-medium text-indigo-400 hover:text-indigo-300 hover:bg-indigo-600/10 rounded-md transition-colors cursor-pointer">
+          {% include "app/icons/edit.svg" with classes="w-4 h-4" %}
+          <span>{% trans "Edit notes" %}</span>
+        </button>
+      {% endif %}
+    </div>
+
+    {% if current_instance.notes %}
+      <div x-show="!editing"
+           class="bg-[#2a2f35] p-5 rounded-lg border border-white/5">
+        <div class="markdown-notes text-sm text-gray-200 break-words">{{ current_instance.notes|markdown_notes }}</div>
+      </div>
+
+      <form x-show="editing"
+            hx-post="{% url 'update_notes' media_type current_instance.id %}?next={{ request.get_full_path|urlencode }}"
+            hx-swap="none"
+            class="bg-[#2a2f35] p-5 rounded-lg border border-white/5">
+        {% csrf_token %}
+        <label class="block text-sm font-medium mb-2 text-gray-300"
+               for="notes-editor-{{ current_instance.id }}">{% trans "Notes" %}</label>
+        <textarea id="notes-editor-{{ current_instance.id }}"
+                  name="notes"
+                  rows="10"
+                  x-init="$nextTick(() => $el.focus())"
+                  class="w-full p-3 bg-[#39404b] rounded-md text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#4a9eff]"
+                  placeholder="{% trans 'Add any notes or comments... (Markdown supported)' %}">{{ current_instance.notes }}</textarea>
+        <p class="text-xs text-gray-400 mt-2">{% trans "Markdown is supported: headings, lists, links, code blocks and tables render as HTML." %}</p>
+        <div class="flex justify-end gap-3 mt-4">
+          <button type="button"
+                  @click="editing = false"
+                  class="px-4 py-2 rounded-md text-sm text-gray-300 hover:bg-gray-700 transition-colors cursor-pointer">{% trans "Cancel" %}</button>
+          <button type="submit"
+                  class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors text-sm cursor-pointer">{% trans "Save notes" %}</button>
+        </div>
+      </form>
+    {% else %}
+      <button type="button"
+              @click="editing = true"
+              class="flex items-center gap-x-2 px-4 py-2.5 bg-[#2a2f35] hover:bg-[#343a40] rounded-lg border border-dashed border-gray-600 text-gray-300 transition-colors cursor-pointer">
+        {% include "app/icons/plus.svg" with classes="w-4 h-4 shrink-0" %}
+        <span class="text-sm font-medium">{% trans "Add notes" %}</span>
+      </button>
+
+      <form x-show="editing"
+            x-cloak
+            hx-post="{% url 'update_notes' media_type current_instance.id %}?next={{ request.get_full_path|urlencode }}"
+            hx-swap="none"
+            class="bg-[#2a2f35] p-5 rounded-lg border border-white/5 mt-4">
+        {% csrf_token %}
+        <label class="block text-sm font-medium mb-2 text-gray-300"
+               for="notes-editor-{{ current_instance.id }}">{% trans "Notes" %}</label>
+        <textarea id="notes-editor-{{ current_instance.id }}"
+                  name="notes"
+                  rows="10"
+                  x-init="$nextTick(() => $el.focus())"
+                  class="w-full p-3 bg-[#39404b] rounded-md text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#4a9eff]"
+                  placeholder="{% trans 'Add any notes or comments... (Markdown supported)' %}"></textarea>
+        <p class="text-xs text-gray-400 mt-2">{% trans "Markdown is supported: headings, lists, links, code blocks and tables render as HTML." %}</p>
+        <div class="flex justify-end gap-3 mt-4">
+          <button type="button"
+                  @click="editing = false"
+                  class="px-4 py-2 rounded-md text-sm text-gray-300 hover:bg-gray-700 transition-colors cursor-pointer">{% trans "Cancel" %}</button>
+          <button type="submit"
+                  class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors text-sm cursor-pointer">{% trans "Save notes" %}</button>
+        </div>
+      </form>
+    {% endif %}
+  </section>
+{% endif %}

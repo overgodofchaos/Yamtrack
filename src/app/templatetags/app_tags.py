@@ -11,6 +11,7 @@ from django.utils.translation import pgettext
 from unidecode import unidecode
 
 from app import config, helpers
+from app.markdown_utils import render_markdown
 from app.models import MediaTypes, Sources, Status
 from users.models import WATCH_PROVIDER_REGION_UNSET
 
@@ -34,6 +35,12 @@ def get_static_file_mtime(file_path):
 def absolute_app_url(context, path):
     """Return an absolute app URL for links copied into external services."""
     return helpers.build_absolute_app_url(context.get("request"), path)
+
+
+@register.filter
+def markdown_notes(value):
+    """Render a notes string as sanitized Markdown HTML."""
+    return mark_safe(render_markdown(value))  # noqa: S308
 
 
 @register.filter

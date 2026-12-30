@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 
 [[package]]
@@ -234,6 +234,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/96/ba/4ee8c6d14b3e9b5ce89b5b070f1352e6cadefde3f6bc36afcfee5e7158a2/billiard-4.3.2.tar.gz", hash = "sha256:9eb83c99b1cf7acb1fed86c1dfd477157000a1a2c0108005c1e5837b55d2acba", size = 169668, upload-time = "2026-11-02T09:12:45.346Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/21/05/3d445479b3f7e4ae0901cdf2c45f561b436d1a5b8ed1c5c97e260152ae50/billiard-4.3.2-py3-none-any.whl", hash = "sha256:37735a7b4117aafa73532b3b493db4c02fb85c0e69d5f3447f113fd30ff27872", size = 90632, upload-time = "2026-11-02T09:12:43.707Z" },
+]
+
+[[package]]
+name = "bleach"
+version = "6.4.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "webencodings" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/48/3c/e12ac860709702bd5ebeb9b56a4fe334f1001246ee1b8f2b7ee28912df7d/bleach-6.4.0.tar.gz", hash = "sha256:4202482733d85cedd04e59fcb2f89f4e4c7c385a78d3c3c23c30446843a37452", size = 204857, upload-time = "2026-06-05T13:01:13.734Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/58/9d/40b6267367182187139a4000b82a3b287d84d745bccd808e75d916920e9d/bleach-6.4.0-py3-none-any.whl", hash = "sha256:4b6b6a54fff2e69a3dde9d21cc6301220bee3c3cb792187d11403fd795031081", size = 165109, upload-time = "2026-06-05T13:01:12.504Z" },
 ]
 
 [[package]]
@@ -2645,6 +2657,15 @@ wheels = [
 ]
 
 [[package]]
+name = "webencodings"
+version = "0.6.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d5/a0/8fd707bcb776a7be556bad06a2ea5fb9bd519df78ef8e26f70ccf0f38bff/webencodings-0.6.1.tar.gz", hash = "sha256:565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910", size = 15001, upload-time = "2026-08-15T14:22:57.549Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/77/c6/040cbc72480d789a5f40d63fb484d3106554c4dfa2d2b70ad5022057750f/webencodings-0.6.1-py3-none-any.whl", hash = "sha256:7fab6269c8bf237c657876b52058ccb182e861518d1c695c1a9aaa8c1c105d5b", size = 8745, upload-time = "2026-08-15T14:22:56.31Z" },
+]
+
+[[package]]
 name = "yamtrack"
 version = "0.27.0"
 source = { virtual = "." }
@@ -2652,6 +2673,7 @@ dependencies = [
     { name = "aiohttp" },
     { name = "apprise" },
     { name = "beautifulsoup4" },
+    { name = "bleach" },
     { name = "celery" },
     { name = "croniter" },
     { name = "defusedxml" },
@@ -2670,6 +2692,7 @@ dependencies = [
     { name = "drf-spectacular" },
     { name = "gunicorn" },
     { name = "icalendar" },
+    { name = "markdown" },
     { name = "psycopg", extra = ["binary", "pool"] },
     { name = "pyrate-limiter" },
     { name = "python-decouple" },
@@ -2719,6 +2742,7 @@ requires-dist = [
     { name = "aiohttp", specifier = "~=3.14.3" },
     { name = "apprise", specifier = "~=1.12.0" },
     { name = "beautifulsoup4", specifier = "~=4.15.0" },
+    { name = "bleach", specifier = "~=6.4.0" },
     { name = "celery", specifier = ">=5.6.3,<5.8.0" },
     { name = "croniter", specifier = "~=6.2.4" },
     { name = "defusedxml", specifier = "~=0.7.1" },
@@ -2737,6 +2761,7 @@ requires-dist = [
     { name = "drf-spectacular", specifier = ">=0.29,<0.31" },
     { name = "gunicorn", specifier = "~=26.0.0" },
     { name = "icalendar", specifier = ">=7.2.2,<7.4.0" },
+    { name = "markdown", specifier = "~=3.10.0" },
     { name = "psycopg", extras = ["binary", "pool"], specifier = "~=3.3.4" },
     { name = "pyrate-limiter", specifier = "~=4.6.0" },
     { name = "python-decouple", specifier = "~=3.8" },

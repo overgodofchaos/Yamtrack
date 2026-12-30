@@ -18,7 +18,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from app import config, details, helpers, history_processor, sync, tracking
 from app import home as home_helpers
 from app import statistics as stats
-from app.forms import EpisodeForm, get_form_class
+from app.forms import EpisodeForm, get_form_class, get_update_form
 from app.models import (
     TV,
     BasicMedia,
@@ -439,6 +439,28 @@ def update_media_score(request, media_type, instance_id):
             "score": score,
         },
     )
+
+
+@require_POST
+def update_notes(request, media_type, instance_id):
+    """Update only the notes of the user's media instance."""
+    media = helpers.get_owned_media_or_404(request, media_type, instance_id)
+    form = get_update_form(media, {"notes": request.POST.get("notes", "")})
+    if form.is_valid():
+        form.save()
+        logger.info("%s notes updated.", form.instance)
+    else:
+        logger.error(form.errors.as_json())
+        helpers.form_error_messages(form, request)
+
+    if request.headers.get("HX-Request"):
+        return HttpResponse(
+            status=204,
+            headers={
+                "HX-Redirect": helpers.safe_next_url(request.GET.get("next")),
+            },
+        )
+    return helpers.redirect_back(request)
 
 
 @require_POST
