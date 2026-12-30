@@ -11,6 +11,8 @@ Sits at the top of the right column, level with the sidebar headings
 - Empty notes: a single "Add notes" button.
 - Filled notes: a large markdown-rendered preview in view mode by default,
   with an edit button that switches to a textarea editor in place.
+- The preview collapses to 6 lines with a fade-out and a Read more / Show
+  less toggle when the rendered notes overflow (same pattern as the synopsis).
 - Editing posts only the notes field to update_notes, then reloads the page
   via HX-Redirect, so the preview always reflects the saved Markdown.
 {% endcomment %}
@@ -32,8 +34,18 @@ Sits at the top of the right column, level with the sidebar headings
 
     {% if current_instance.notes %}
       <div x-show="!editing"
+           x-data="{ isExpanded: false, isClamped: false, checkClamp() { const element = this.$refs.notesPreview; this.isClamped = element.scrollHeight > element.clientHeight; } }"
+           x-init="$nextTick(() => checkClamp())"
            class="bg-[#2a2f35] p-5 rounded-lg border border-white/5">
-        <div class="markdown-notes text-sm text-gray-200 break-words">{{ current_instance.notes|markdown_notes }}</div>
+        <div x-ref="notesPreview"
+             :class="isExpanded ? '' : 'markdown-notes--clamped'"
+             class="markdown-notes text-sm text-gray-200 break-words">{{ current_instance.notes|markdown_notes }}</div>
+        <button type="button"
+                x-show="isClamped"
+                @click="isExpanded = !isExpanded"
+                class="text-indigo-400 hover:text-indigo-300 text-sm mt-2 focus:outline-none transition-colors cursor-pointer">
+          <span x-text="isExpanded ? '{{ show_less_label|escapejs }}' : '{{ read_more_label|escapejs }}'"></span>
+        </button>
       </div>
 
       <form x-show="editing"
