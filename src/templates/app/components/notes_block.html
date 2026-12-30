@@ -16,7 +16,7 @@ Sits at the top of the right column, level with the sidebar headings
 {% endcomment %}
 
 {% if current_instance %}
-  <section x-data="{ editing: false }">
+  <section class="mb-8" x-data="{ editing: false }">
     <div class="flex items-center justify-between mb-4">
       <h2 class="text-xl font-bold">{% trans "Your notes" %}</h2>
       {% if current_instance.notes %}
