@@ -93,12 +93,12 @@
         </div>
 
         {# Sidebar: continues the left column under the poster #}
-        <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-5">
         {# Your History #}
         {% if current_instance.start_date or current_instance.end_date or current_instance.progress and media.media_type != MediaTypes.MOVIE.value %}
-          <h2 class="text-xl font-bold mb-4">{% trans "Your History" %}</h2>
+          <h2 class="text-xl font-bold mb-2">{% trans "Your History" %}</h2>
 
-          <div class="bg-[#2a2f35] p-4 rounded-lg mb-6 text-center md:text-start">
+          <div class="bg-[#2a2f35] p-4 rounded-lg text-center md:text-start">
             <div class="@container flex flex-col gap-y-1">
               {% if current_instance.start_date %}
                 <div class="flex @max-[210px]:flex-col justify-between text-sm">
@@ -129,8 +129,8 @@
         {% endif %}
 
         {# Actions #}
-        <h2 class="text-xl font-bold mb-4">{% trans "Actions" %}</h2>
-        <div class="bg-[#2a2f35] rounded-lg overflow-hidden divide-y divide-white/5 mb-6">
+        <h2 class="text-xl font-bold mb-2">{% trans "Actions" %}</h2>
+        <div class="bg-[#2a2f35] rounded-lg overflow-hidden divide-y divide-white/5">
           {# Custom Lists #}
           <div x-data="{ listsOpen: false }">
             <button type="button"
@@ -205,7 +205,7 @@
         </div>
 
         {# Media Details #}
-        <h2 class="text-xl font-bold mb-4">{% trans "Details" %}</h2>
+        <h2 class="text-xl font-bold mb-2">{% trans "Details" %}</h2>
         <div class="bg-[#2a2f35] rounded-lg divide-y divide-white/5">
           {% if media.details.items %}
             {% for key, value in media.details.items %}
@@ -399,12 +399,12 @@
         {% include "app/components/notes_block.html" %}
 
         {# Section filter links (desktop: pinned to bottom of the hero) #}
-        {% include "app/components/media_section_tabs.html" with extra_classes="max-md:hidden mt-auto pt-6" %}
+        {% include "app/components/media_section_tabs.html" with extra_classes="max-md:hidden mt-auto pt-8" %}
 
         {# Tab content: continues the right column under the hero #}
-        <div class="flex flex-col">
+        <div class="flex flex-col mt-8">
         {# Section filter links (mobile: directly above the tab content) #}
-        {% include "app/components/media_section_tabs.html" with extra_classes="md:hidden mb-6" %}
+        {% include "app/components/media_section_tabs.html" with extra_classes="md:hidden mb-8" %}
 
         {% if media.cast %}
           <section class="mb-8" x-show="tab === 'overview' || tab === 'cast'">
