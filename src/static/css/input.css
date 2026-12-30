@@ -51,7 +51,7 @@
 /* Collapsed state: fade the bottom of the preview into the card background */
 .markdown-notes--clamped {
   display: -webkit-box;
-  -webkit-line-clamp: 6;
+  -webkit-line-clamp: 12;
   -webkit-box-orient: vertical;
   overflow: hidden;
   mask-image: linear-gradient(to bottom, black 72%, transparent);
