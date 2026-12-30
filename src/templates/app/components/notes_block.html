@@ -14,8 +14,8 @@ Notes block for the media details hero.
 
 {% if current_instance %}
   <section class="mt-8" x-data="{ editing: false }">
-    <div class="flex items-center justify-between mb-3">
-      <h2 class="text-lg font-semibold">{% trans "Your notes" %}</h2>
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl font-bold">{% trans "Your notes" %}</h2>
       {% if current_instance.notes %}
         <button type="button"
                 x-show="!editing"
