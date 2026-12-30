@@ -244,11 +244,8 @@
           {% endif %}
         </div>
 
-        {# Notes (moved here from the sidebar: full-width preview with inline editing) #}
-        {% include "app/components/notes_block.html" %}
-
         {# Section filter links (desktop: pinned to bottom of the hero) #}
-        {% include "app/components/media_section_tabs.html" with extra_classes="max-md:hidden mt-auto pt-8" %}
+        {% include "app/components/media_section_tabs.html" with extra_classes="max-md:hidden mt-auto pt-6" %}
 
       </div>
     </div>
@@ -408,7 +405,10 @@
       </div>
 
       {# Tab content #}
-      <div class="w-full md:w-3/4">
+      <div class="w-full md:w-3/4 flex flex-col">
+        {# Notes: same top line as the sidebar headings, above the tab content #}
+        {% include "app/components/notes_block.html" %}
+
         {# Section filter links (mobile: directly above the tab content) #}
         {% include "app/components/media_section_tabs.html" with extra_classes="md:hidden mb-8" %}
 

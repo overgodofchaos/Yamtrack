@@ -2,7 +2,10 @@
 {% load i18n %}
 
 {% comment %}
-Notes block for the media details hero.
+Notes block for the media details bottom section.
+
+Sits at the top of the right column, level with the sidebar headings
+(Your History), above the tab content.
 
 - Shown only when the user has tracked this media (current_instance set).
 - Empty notes: a single "Add notes" button.
@@ -13,7 +16,7 @@ Notes block for the media details hero.
 {% endcomment %}
 
 {% if current_instance %}
-  <section class="mt-8" x-data="{ editing: false }">
+  <section x-data="{ editing: false }">
     <div class="flex items-center justify-between mb-4">
       <h2 class="text-xl font-bold">{% trans "Your notes" %}</h2>
       {% if current_instance.notes %}
